@@ -1,0 +1,327 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KPRIT Campus Connect — Calendar</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B84D00',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDE6',
+        'on-accent-container': '#552100',
+        'accent-bright': '#F97316',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0F2647',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#021B3C',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001551',
+        'light-tertiary': '#B84D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCA',
+        'light-on-tertiary-container': '#341100',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#70727A',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B2C7F1',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B2C7F1',
+        'dark-on-primary': '#1B3052',
+        'dark-primary-container': '#0F2647',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#002682',
+        'dark-secondary-container': '#0039B5',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB690',
+        'dark-on-tertiary': '#552100',
+        'dark-tertiary-container': '#783200',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#4A5F83',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant/50 px-gutter-md py-4 flex items-center justify-between">
+      <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Academic Calendar</h1>
+      <span data-design-text-token="label-md" class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-md whitespace-nowrap shrink-0">Dec 2026</span>
+    </header>
+
+    <main class="px-gutter-md pt-gutter-md flex flex-col gap-gutter-md">
+      <!-- Monthly Calendar Grid -->
+      <section class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-sm border border-light-outline-variant/40 flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="monthTitle" data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">December 2026</h2>
+          <div class="flex items-center gap-1">
+            <button type="button" aria-label="Previous month" class="w-8 h-8 rounded-full hover:bg-light-surface-container-low flex items-center justify-center text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-headline-sm">chevron_left</span>
+            </button>
+            <button type="button" aria-label="Next month" class="w-8 h-8 rounded-full hover:bg-light-surface-container-low flex items-center justify-center text-light-on-surface-variant">
+              <span class="material-symbols-outlined text-headline-sm">chevron_right</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Weekday Headers -->
+        <div class="grid grid-cols-7 text-center text-label-sm text-light-on-surface-variant py-1">
+          <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+        </div>
+
+        <!-- Days Grid (Dec 2026 starts on Tuesday) -->
+        <div class="grid grid-cols-7 gap-y-1.5 text-center tabular-nums text-body-md">
+          <span></span><span></span>
+          <button type="button" onclick="selectDay(1, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">1</button>
+          <button type="button" onclick="selectDay(2, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">2</button>
+          <button type="button" onclick="selectDay(3, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">3</button>
+          <button type="button" onclick="selectDay(4, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">4</button>
+          <button type="button" onclick="selectDay(5, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">5</button>
+
+          <button type="button" onclick="selectDay(6, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">6</button>
+          <button type="button" onclick="selectDay(7, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">7</button>
+          <button type="button" onclick="selectDay(8, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">8</button>
+          <button type="button" onclick="selectDay(9, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">9</button>
+          <button type="button" onclick="selectDay(10, this)" class="day-btn h-9 rounded-full bg-light-primary text-light-on-primary font-semibold flex flex-col items-center justify-center">10</button>
+          <button type="button" onclick="selectDay(11, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">11</button>
+          <button type="button" onclick="selectDay(12, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">12</button>
+
+          <button type="button" onclick="selectDay(13, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">13</button>
+          <button type="button" onclick="selectDay(14, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">14</button>
+          <button type="button" onclick="selectDay(15, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">15</button>
+          <button type="button" onclick="selectDay(16, this)" class="day-btn relative h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low font-semibold text-light-secondary">16<span class="w-1.5 h-1.5 rounded-full bg-light-secondary"></span></button>
+          <button type="button" onclick="selectDay(17, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">17</button>
+          <button type="button" onclick="selectDay(18, this)" class="day-btn relative h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low font-semibold text-light-primary">18<span class="w-1.5 h-1.5 rounded-full bg-light-primary"></span></button>
+          <button type="button" onclick="selectDay(19, this)" class="day-btn relative h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low font-semibold text-accent">19<span class="w-1.5 h-1.5 rounded-full bg-accent-bright"></span></button>
+
+          <button type="button" onclick="selectDay(20, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">20</button>
+          <button type="button" onclick="selectDay(21, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">21</button>
+          <button type="button" onclick="selectDay(22, this)" class="day-btn relative h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low font-semibold text-accent">22<span class="w-1.5 h-1.5 rounded-full bg-accent-bright"></span></button>
+          <button type="button" onclick="selectDay(23, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">23</button>
+          <button type="button" onclick="selectDay(24, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">24</button>
+          <button type="button" onclick="selectDay(25, this)" class="day-btn relative h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low font-semibold text-success">25<span class="w-1.5 h-1.5 rounded-full bg-success"></span></button>
+          <button type="button" onclick="selectDay(26, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">26</button>
+
+          <button type="button" onclick="selectDay(27, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">27</button>
+          <button type="button" onclick="selectDay(28, this)" class="day-btn relative h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low font-semibold text-accent">28<span class="w-1.5 h-1.5 rounded-full bg-accent-bright"></span></button>
+          <button type="button" onclick="selectDay(29, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">29</button>
+          <button type="button" onclick="selectDay(30, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">30</button>
+          <button type="button" onclick="selectDay(31, this)" class="day-btn h-9 rounded-full flex flex-col items-center justify-center hover:bg-light-surface-container-low">31</button>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex items-center justify-center gap-gutter-md pt-2 border-t border-light-outline-variant/30 text-label-sm text-light-on-surface-variant">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-accent-bright"></span>Events</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-light-secondary"></span>Placements</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-success"></span>Holiday</span>
+        </div>
+      </section>
+
+      <!-- Upcoming Academic & Event Schedule -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 id="scheduleHeading" data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">Upcoming Schedule</h2>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-sm border border-light-outline-variant/40 flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-md bg-light-secondary-container text-light-on-secondary-container flex flex-col items-center justify-center shrink-0 tabular-nums">
+              <span class="text-label-sm">DEC</span>
+              <span class="font-headline text-title-md leading-none">16</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface truncate">TCS &amp; Infosys Drive Deadline</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">05:00 PM • T&amp;P Portal</p>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-sm border border-light-outline-variant/40 flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-md bg-accent-container text-on-accent-container flex flex-col items-center justify-center shrink-0 tabular-nums">
+              <span class="text-label-sm">DEC</span>
+              <span class="font-headline text-title-md leading-none">19</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface truncate">Generative AI &amp; Cloud Bootcamp</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">10:00 AM • Seminar Hall B</p>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-sm border border-light-outline-variant/40 flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-md bg-light-primary-container text-light-on-primary-container flex flex-col items-center justify-center shrink-0 tabular-nums">
+              <span class="text-label-sm">DEC</span>
+              <span class="font-headline text-title-md leading-none">22</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface truncate">KPRIT TechFest 24-Hr Hackathon</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">09:00 AM • Main Auditorium</p>
+            </div>
+          </div>
+
+          <div class="bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-sm border border-light-outline-variant/40 flex items-center gap-gutter-md">
+            <div class="w-12 h-12 rounded-md bg-success-container text-on-success-container flex flex-col items-center justify-center shrink-0 tabular-nums">
+              <span class="text-label-sm">DEC</span>
+              <span class="font-headline text-title-md leading-none">25</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface truncate">Christmas Campus Holiday</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">All Day • College Closed</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-2 py-2 grid grid-cols-5 items-center shadow-sm">
+      <a href="../home/HomeDashboard.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-3 py-0.5 rounded-full"><span class="material-symbols-outlined text-headline-md">home</span></span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">Home</span>
+      </a>
+      <a href="../events/Events.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-3 py-0.5 rounded-full"><span class="material-symbols-outlined text-headline-md">event</span></span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">Events</span>
+      </a>
+      <a href="../announcements/Announcements.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-3 py-0.5 rounded-full"><span class="material-symbols-outlined text-headline-md">campaign</span></span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">Notices</span>
+      </a>
+      <a href="../calendar/Calendar.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-light-secondary">
+        <span class="px-3 py-0.5 rounded-full bg-light-secondary-container/70"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">calendar_month</span></span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">Calendar</span>
+      </a>
+      <a href="../profile/StudentProfile.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-3 py-0.5 rounded-full"><span class="material-symbols-outlined text-headline-md">person</span></span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    function selectDay(day, btn) {
+      document.querySelectorAll('.day-btn').forEach(b => {
+        b.classList.remove('bg-light-primary', 'text-light-on-primary');
+      });
+      btn.classList.add('bg-light-primary', 'text-light-on-primary');
+      document.getElementById('scheduleHeading').textContent = 'Schedule • ' + day + ' Dec 2026';
+    }
+  </script>
+
+
+</body></html>

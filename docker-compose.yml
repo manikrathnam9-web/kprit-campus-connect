@@ -1,0 +1,45 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: kprit_campus
+      POSTGRES_USER: kprit_user
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me_in_production}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U kprit_user -d kprit_campus"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      DEBUG: "false"
+      DEMO_SEED_ENABLED: ${DEMO_SEED_ENABLED:-false}
+      DATABASE_URL: postgresql+psycopg://kprit_user:${POSTGRES_PASSWORD:-change_me_in_production}@db:5432/kprit_campus
+      SECRET_KEY: ${SECRET_KEY:-replace_with_64_char_random_secret_in_production}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:8080}
+      ROSTER_VERIFICATION_MODE: ${ROSTER_VERIFICATION_MODE:-database}
+      EMAIL_PROVIDER: ${EMAIL_PROVIDER:-smtp}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      FIREBASE_CREDENTIALS_JSON: ${FIREBASE_CREDENTIALS_JSON:-}
+    ports:
+      - "8000:8000"
+
+volumes:
+  postgres_data:

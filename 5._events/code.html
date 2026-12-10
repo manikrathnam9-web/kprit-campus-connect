@@ -1,0 +1,395 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KPRIT Campus Connect — Events</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B84D00',
+        'on-accent': '#FFFFFF',
+        'accent-container': '#FFEDE6',
+        'on-accent-container': '#552100',
+        'accent-bright': '#F97316',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0F2647',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D6E3FF',
+        'light-on-primary-container': '#021B3C',
+        'light-secondary': '#1D4ED8',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#DCE1FF',
+        'light-on-secondary-container': '#001551',
+        'light-tertiary': '#B84D00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFDBCA',
+        'light-on-tertiary-container': '#341100',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-surface-dim': '#D8DADC',
+        'light-surface-bright': '#F7F9FB',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-on-surface': '#191C1E',
+        'light-surface-variant': '#E1E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#70727A',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B2C7F1',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#B2C7F1',
+        'dark-on-primary': '#1B3052',
+        'dark-primary-container': '#0F2647',
+        'dark-on-primary-container': '#D6E3FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#002682',
+        'dark-secondary-container': '#0039B5',
+        'dark-on-secondary-container': '#DCE1FF',
+        'dark-tertiary': '#FFB690',
+        'dark-on-tertiary': '#552100',
+        'dark-tertiary-container': '#783200',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-surface-dim': '#101415',
+        'dark-surface-bright': '#363A3B',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9099',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#4A5F83',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Poppins:wght@500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-light-surface-container-lowest border-b border-light-outline-variant/50 px-gutter-md pt-4 pb-3 flex flex-col gap-gutter-sm">
+      <div class="flex items-center justify-between">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">Campus Events</h1>
+        <a href="../notifications/Notifications.html" aria-label="Notifications" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface">
+          <span class="material-symbols-outlined text-headline-sm">notifications</span>
+        </a>
+      </div>
+
+      <!-- Search Input -->
+      <div class="relative flex items-center">
+        <span aria-hidden="true" class="material-symbols-outlined text-headline-sm text-light-on-surface-variant absolute left-3 pointer-events-none">search</span>
+        <input id="eventSearch" type="search" oninput="applyEventFilters()" placeholder="Search workshops, hackathons, venues..." class="w-full pl-9 pr-gutter-md py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant/60 text-body-md text-light-on-surface placeholder:text-light-outline focus:border-light-secondary focus:outline-none focus-visible:ring-2 focus-visible:ring-light-secondary">
+      </div>
+
+      <!-- Category Filter Chips -->
+      <div class="flex items-center gap-gutter-xs overflow-x-auto pb-1 no-scrollbar" role="group" aria-label="Event categories">
+        <button type="button" onclick="selectCategory(&#39;All&#39;, this)" aria-pressed="true" class="cat-chip shrink-0 px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md">All</button>
+        <button type="button" onclick="selectCategory(&#39;Technical&#39;, this)" aria-pressed="false" class="cat-chip shrink-0 px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-body text-label-md">Technical</button>
+        <button type="button" onclick="selectCategory(&#39;Hackathons&#39;, this)" aria-pressed="false" class="cat-chip shrink-0 px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-body text-label-md">Hackathons</button>
+        <button type="button" onclick="selectCategory(&#39;Workshops&#39;, this)" aria-pressed="false" class="cat-chip shrink-0 px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-body text-label-md">Workshops</button>
+        <button type="button" onclick="selectCategory(&#39;Cultural&#39;, this)" aria-pressed="false" class="cat-chip shrink-0 px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-body text-label-md">Cultural</button>
+        <button type="button" onclick="selectCategory(&#39;Sports&#39;, this)" aria-pressed="false" class="cat-chip shrink-0 px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-body text-label-md">Sports</button>
+      </div>
+    </header>
+
+    <!-- Events Feed -->
+    <main class="px-gutter-md pt-gutter-md flex flex-col gap-gutter-md">
+      <!-- Event Card 1: Hackathon -->
+      <article data-category="Hackathons" class="event-card bg-light-surface-container-lowest rounded-lg overflow-hidden shadow-sm border border-light-outline-variant/40 flex flex-col">
+        <div class="relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9LMsd5vg37y6nCVbNhcyoCYiJseC2KBVVbdQLF2XtjbVZ_PCiDJkp2YyQSA2sWyfNnIvk43wrAr9xysGKUoB3TJxGJsbfwowUQQ3gnPZfzl1R69LcEo0VfBnovOkj-GI8SjwTvC6DY_CQXyKwYfWTFl5gdCaJeF2DD9kPWeudbZ5JD0TrP9HGXhucfg0IFULCuLZhGH9iWNey7l7iVyQhcZwE2AryA4B47i9E1MtY9VLP1hIwBCVdLQ" alt="KPRIT 24-Hr Hackathon" class="w-full h-36 object-cover">
+          <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-accent text-on-accent font-body text-label-sm">Hackathons</span>
+          <button type="button" onclick="toggleBookmark(this)" aria-label="Save event" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-headline-sm">bookmark</span>
+          </button>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">KPRIT TechFest 24-Hr Hackathon</h2>
+            <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm shrink-0">Open</span>
+          </div>
+          <div class="flex flex-col gap-1 text-light-on-surface-variant">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-body-lg">calendar_today</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">22 Dec 2026 • 09:00 AM</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-body-lg">location_on</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Main Auditorium, Block A</span>
+            </div>
+          </div>
+          <div class="pt-1 flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">IEEE KPRIT Chapter</span>
+            <a href="../event-details/EventDetails.html" class="px-gutter-md py-2 rounded-md bg-light-primary text-light-on-primary font-body text-label-md">View Details</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Event Card 2: Workshop -->
+      <article data-category="Workshops" class="event-card bg-light-surface-container-lowest rounded-lg overflow-hidden shadow-sm border border-light-outline-variant/40 flex flex-col">
+        <div class="relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBc8FprSnGtgo6KlumcnnHpvqsbT6ATs7BbIIBxvx_Cljeh665EGsEQYb-yQICPaQlmgTv7r62wleYbc9yFn2gf-mXcZAkYVM2YP1isB226BqxCUmXrPgCxOopDr4Hb_NDQufUB4u9DtSXmeQQYxkV1caKn04NTM4BdkTyI1qg1ZT1hSJUdN2bPxJoYNF6H3zoAJXwyAjc3jB9gRDFL3nQbxUx0J4IwzAA4sRF0jDioILu_QHsCJ_9j1w" alt="Generative AI &amp; Cloud Bootcamp" class="w-full h-36 object-cover">
+          <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-secondary text-light-on-secondary font-body text-label-sm">Workshops</span>
+          <button type="button" onclick="toggleBookmark(this)" aria-label="Save event" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-accent flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-headline-sm" style="font-variation-settings: &#39;FILL&#39; 1;">bookmark</span>
+          </button>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Generative AI &amp; Cloud Bootcamp</h2>
+            <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-body text-label-sm shrink-0">Registered</span>
+          </div>
+          <div class="flex flex-col gap-1 text-light-on-surface-variant">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-body-lg">calendar_today</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">19 Dec 2026 • 10:00 AM</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-body-lg">location_on</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Seminar Hall B, CSE Block</span>
+            </div>
+          </div>
+          <div class="pt-1 flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">CSE Coding Club</span>
+            <a href="../event-details/EventDetails.html" class="px-gutter-md py-2 rounded-md bg-light-surface-container-low text-light-primary border border-light-outline-variant font-body text-label-md">View Pass</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Event Card 3: Cultural -->
+      <article data-category="Cultural" class="event-card bg-light-surface-container-lowest rounded-lg overflow-hidden shadow-sm border border-light-outline-variant/40 flex flex-col">
+        <div class="relative">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB2d6ZHy8aXMWvs_c_5E2OJ0RJeh6HNmpQXoYdBkQejcSmxqpodjxAc02M2bZs2uNYzqdI-q3xM6dnYM7dkYVZqe0qGjb31AuA97h9krE10NtNNXZePmwQzpyRDfHK6Sz0DHCYldRxNcRFE6QNULAwkTV2qSoiV4xVqtvGpw2tvmMAP8N6GWU4SzB4Jy7f_q6IiHlJ5rfx6DfE0MkzaYJynYu2aOZ7k3aAM9yTCoK6gkxhE7C5jmNFhjQ" alt="KPRIT Rhythm Night" class="w-full h-36 object-cover">
+          <span data-design-text-token="label-sm" class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm">Cultural</span>
+          <button type="button" onclick="toggleBookmark(this)" aria-label="Save event" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-headline-sm">bookmark</span>
+          </button>
+        </div>
+        <div class="p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-2">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">KPRIT Rhythm &amp; Cultural Night</h2>
+            <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm shrink-0">Open</span>
+          </div>
+          <div class="flex flex-col gap-1 text-light-on-surface-variant">
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-body-lg">calendar_today</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm tabular-nums">28 Dec 2026 • 05:30 PM</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="material-symbols-outlined text-body-lg">location_on</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm">Open Air Amphitheatre</span>
+            </div>
+          </div>
+          <div class="pt-1 flex items-center justify-between">
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Student Cultural Council</span>
+            <a href="../event-details/EventDetails.html" class="px-gutter-md py-2 rounded-md bg-light-primary text-light-on-primary font-body text-label-md">View Details</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Event Card 4: Technical -->
+      <article data-category="Technical" class="event-card bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-sm border border-light-outline-variant/40 flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="w-fit px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-body text-label-sm">Technical</span>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Embedded Systems &amp; IoT Expo</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container font-body text-label-sm shrink-0">Open</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">30 Dec 2026 • 11:00 AM • ECE Innovation Lab</p>
+        <div class="flex items-center justify-between pt-1">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">ECE Robotics Society</span>
+          <a href="../event-details/EventDetails.html" class="px-gutter-md py-2 rounded-md bg-light-primary text-light-on-primary font-body text-label-md">View Details</a>
+        </div>
+      </article>
+
+      <!-- Event Card 5: Sports -->
+      <article data-category="Sports" class="event-card bg-light-surface-container-lowest rounded-lg p-gutter-md shadow-sm border border-light-outline-variant/40 flex flex-col gap-gutter-sm">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="w-fit px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-body text-label-sm">Sports</span>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">Inter-Department Cricket Cup</h2>
+          </div>
+          <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant font-body text-label-sm shrink-0">Closing Soon</span>
+        </div>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">04 Jan 2027 • 07:30 AM • KPRIT Cricket Ground</p>
+        <div class="flex items-center justify-between pt-1">
+          <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Physical Education Dept.</span>
+          <a href="../event-details/EventDetails.html" class="px-gutter-md py-2 rounded-md bg-light-primary text-light-on-primary font-body text-label-md">View Details</a>
+        </div>
+      </article>
+
+      <!-- Empty State -->
+      <div id="eventsEmpty" class="hidden bg-light-surface-container-lowest rounded-lg p-gutter-lg text-center border border-light-outline-variant/40 flex flex-col items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-headline-lg text-light-on-surface-variant">event_busy</span>
+        <h3 data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">No events match this filter</h3>
+        <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Try selecting All or searching a different keyword.</p>
+        <button type="button" onclick="resetEventFilters()" class="mt-1 px-gutter-md py-2 rounded-md bg-light-secondary text-light-on-secondary font-body text-label-md">Reset Filters</button>
+      </div>
+    </main>
+
+    <!-- Persistent Bottom Navigation Bar -->
+    <nav aria-label="Main navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[390px] z-30 bg-light-surface-container-lowest border-t border-light-outline-variant/60 px-2 py-2 grid grid-cols-5 items-center shadow-sm">
+      <a href="../home/HomeDashboard.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-3 py-0.5 rounded-full"><span class="material-symbols-outlined text-headline-md">home</span></span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">Home</span>
+      </a>
+      <a href="../events/Events.html" aria-current="page" class="flex flex-col items-center gap-0.5 py-1 text-light-secondary">
+        <span class="px-3 py-0.5 rounded-full bg-light-secondary-container/70"><span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">event</span></span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">Events</span>
+      </a>
+      <a href="../announcements/Announcements.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-3 py-0.5 rounded-full"><span class="material-symbols-outlined text-headline-md">campaign</span></span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">Notices</span>
+      </a>
+      <a href="../calendar/Calendar.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-3 py-0.5 rounded-full"><span class="material-symbols-outlined text-headline-md">calendar_month</span></span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">Calendar</span>
+      </a>
+      <a href="../profile/StudentProfile.html" class="flex flex-col items-center gap-0.5 py-1 text-light-on-surface-variant hover:text-light-primary">
+        <span class="px-3 py-0.5 rounded-full"><span class="material-symbols-outlined text-headline-md">person</span></span>
+        <span data-design-text-token="label-sm" class="font-body text-label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    let activeCategory = 'All';
+
+    function selectCategory(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.cat-chip').forEach(c => {
+        const selected = c === btn;
+        c.setAttribute('aria-pressed', selected ? 'true' : 'false');
+        c.className = selected
+          ? 'cat-chip shrink-0 px-gutter-md py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-md'
+          : 'cat-chip shrink-0 px-gutter-md py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface-variant border border-light-outline-variant font-body text-label-md';
+      });
+      applyEventFilters();
+    }
+
+    function applyEventFilters() {
+      const q = document.getElementById('eventSearch').value.trim().toLowerCase();
+      let count = 0;
+      document.querySelectorAll('.event-card').forEach(card => {
+        const catMatch = activeCategory === 'All' || card.dataset.category === activeCategory;
+        const textMatch = !q || card.textContent.toLowerCase().includes(q);
+        const show = catMatch && textMatch;
+        card.classList.toggle('hidden', !show);
+        if (show) count++;
+      });
+      document.getElementById('eventsEmpty').classList.toggle('hidden', count > 0);
+    }
+
+    function resetEventFilters() {
+      document.getElementById('eventSearch').value = '';
+      selectCategory('All', document.querySelector('.cat-chip'));
+    }
+
+    function toggleBookmark(btn) {
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const filled = icon.style.fontVariationSettings.includes('1');
+      icon.style.fontVariationSettings = filled ? "'FILL' 0" : "'FILL' 1";
+      btn.classList.toggle('text-accent', !filled);
+      btn.classList.toggle('text-light-primary', filled);
+    }
+  </script>
+
+
+</body></html>
