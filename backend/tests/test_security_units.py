@@ -84,3 +84,33 @@ def test_saved_events_and_saved_announcements_filters(client):
     assert saved_ann.status_code == 200
     assert len(saved_ann.json()) >= 1
     assert all(a["is_saved"] is True for a in saved_ann.json())
+
+
+def test_production_config_guards_and_postgres_url_normalization():
+    from app.core.config import Settings
+
+    # Render-style postgres:// URL normalizes to postgresql+psycopg://
+    s = Settings(
+        APP_ENV="production",
+        SECRET_KEY="A" * 48,
+        DATABASE_URL="postgres://user:pass@host:5432/kprit_db",
+        DEMO_SEED_ENABLED=True,
+        DEBUG=True,
+    )
+    assert s.DATABASE_URL == "postgresql+psycopg://user:pass@host:5432/kprit_db"
+    assert s.DEMO_SEED_ENABLED is False
+    assert s.DEBUG is False
+
+    # Dev default secret must be rejected in production
+    try:
+        Settings(APP_ENV="production", DATABASE_URL="postgresql://u:p@h:5432/d")
+        assert False, "Expected production config to reject default SECRET_KEY"
+    except ValueError:
+        pass
+
+
+def test_health_reports_connected_database(client):
+    r = client.get("/health")
+    assert r.status_code == 200
+    assert r.json()["database"] == "connected"
+

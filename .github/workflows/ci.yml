@@ -47,3 +47,29 @@ jobs:
         run: flutter test
       - name: Build Flutter Web release
         run: flutter build web --release
+
+  build-android:
+    runs-on: ubuntu-latest
+    needs: flutter-tests
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.2'
+          channel: 'stable'
+      - name: Install Flutter packages
+        run: flutter pub get
+      - name: Build Android Release APK
+        run: flutter build apk --release
+      - name: Upload Release APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kprit-campus-connect-release-apk
+          path: frontend/build/app/outputs/flutter-apk/app-release.apk

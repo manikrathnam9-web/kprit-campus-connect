@@ -10,6 +10,8 @@ services:
         value: production
       - key: DEBUG
         value: "false"
+      - key: ENABLE_DOCS
+        value: "true"
       - key: DEMO_SEED_ENABLED
         value: "false"
       - key: SECRET_KEY
@@ -18,6 +20,12 @@ services:
         fromDatabase:
           name: kprit-campus-db
           property: connectionString
+      - key: CORS_ORIGINS
+        value: https://manikrathnam9-web.github.io
+      - key: APP_PUBLIC_BASE_URL
+        value: https://kprit-campus-connect-api.onrender.com
+      - key: FRONTEND_PUBLIC_URL
+        value: https://manikrathnam9-web.github.io/kprit-campus-connect
       - key: ROSTER_VERIFICATION_MODE
         value: database
       - key: EMAIL_PROVIDER

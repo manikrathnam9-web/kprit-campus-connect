@@ -9,16 +9,20 @@ from app.core.config import get_settings
 def _build_engine():
     settings = get_settings()
     url = settings.DATABASE_URL
-    connect_args = {}
-    if url.startswith("sqlite"):
-        connect_args = {"check_same_thread": False}
-    engine = create_engine(
-        url,
-        connect_args=connect_args,
-        pool_pre_ping=True,
-        future=True,
-    )
-    if url.startswith("sqlite"):
+    is_sqlite = url.startswith("sqlite")
+    kwargs = {
+        "pool_pre_ping": True,
+        "future": True,
+    }
+    if is_sqlite:
+        kwargs["connect_args"] = {"check_same_thread": False}
+    else:
+        kwargs["pool_size"] = 5
+        kwargs["max_overflow"] = 10
+        kwargs["pool_recycle"] = 1800
+
+    engine = create_engine(url, **kwargs)
+    if is_sqlite:
         @event.listens_for(engine, "connect")
         def _set_sqlite_pragma(dbapi_connection, connection_record):
             cursor = dbapi_connection.cursor()

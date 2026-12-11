@@ -108,14 +108,13 @@ class RosterVerificationService:
                 ) from exc
 
         # Default: authorized local/production database roster table
-        entry = (
-            db.query(InstitutionalRosterEntry)
-            .filter(
-                InstitutionalRosterEntry.student_id == normalized_id,
-                InstitutionalRosterEntry.is_active.is_(True),
-            )
-            .first()
+        query = db.query(InstitutionalRosterEntry).filter(
+            InstitutionalRosterEntry.student_id == normalized_id,
+            InstitutionalRosterEntry.is_active.is_(True),
         )
+        if settings.is_production:
+            query = query.filter(InstitutionalRosterEntry.is_demo.is_(False))
+        entry = query.first()
         if not entry:
             return RosterVerificationResult(
                 verified=False,

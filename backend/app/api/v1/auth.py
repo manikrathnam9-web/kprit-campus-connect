@@ -190,6 +190,12 @@ def register_student(
     )
     verify_link = f"{settings.APP_PUBLIC_BASE_URL}{settings.API_V1_PREFIX}/auth/verify-email-link?token={link_token}"
     delivery = email_service.send_verification_email(user.email, user.full_name, otp, verify_link)
+    if settings.is_production and (not delivery.delivered or delivery.provider == "console"):
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Email verification provider is not configured or failed to deliver. Configure SMTP or SendGrid.",
+        )
 
     record_audit_log(
         db,
@@ -333,6 +339,12 @@ def resend_verification(payload: ResendVerificationRequest, db: Session = Depend
     )
     verify_link = f"{settings.APP_PUBLIC_BASE_URL}{settings.API_V1_PREFIX}/auth/verify-email-link?token={link_token}"
     delivery = email_service.send_verification_email(user.email, user.full_name, otp, verify_link)
+    if settings.is_production and (not delivery.delivered or delivery.provider == "console"):
+        db.rollback()
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Email verification provider is not configured or failed to deliver. Configure SMTP or SendGrid.",
+        )
     db.commit()
     return {
         "message": "Verification OTP sent.",

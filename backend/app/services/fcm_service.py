@@ -95,9 +95,17 @@ class FCMService:
                 tokens=tokens[:500],
             )
             batch_response = messaging.send_each_for_multicast(msg)
+            deactivated = 0
+            for idx, resp in enumerate(batch_response.responses):
+                if not resp.success and idx < len(tokens):
+                    err_code = getattr(resp.exception, "code", "")
+                    if err_code in {"UNREGISTERED", "INVALID_ARGUMENT", "registration-token-not-registered"}:
+                        db.query(DeviceToken).filter(DeviceToken.token == tokens[idx]).update({"is_active": False})
+                        deactivated += 1
             return {
                 "sent": batch_response.success_count,
                 "failed": batch_response.failure_count,
+                "deactivated_tokens": deactivated,
                 "configured": True,
             }
         except Exception as exc:

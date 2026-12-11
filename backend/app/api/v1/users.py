@@ -111,3 +111,18 @@ def register_device_token(
         db.add(DeviceToken(user_id=current_user.id, token=payload.token, platform=payload.platform))
     db.commit()
     return {"message": "Device push token registered."}
+
+
+@router.delete("/me/device-tokens")
+def unregister_device_token(
+    token: str,
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db),
+):
+    updated = (
+        db.query(DeviceToken)
+        .filter(DeviceToken.user_id == current_user.id, DeviceToken.token == token)
+        .update({"is_active": False})
+    )
+    db.commit()
+    return {"deactivated": updated}
