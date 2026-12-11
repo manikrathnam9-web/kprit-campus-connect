@@ -45,6 +45,10 @@ Serve `frontend/build/web` from Nginx, Cloudflare Pages, Vercel, or Firebase Hos
    flutter build apk --release --dart-define=API_BASE_URL=https://api.your-domain.com/api/v1
    flutter build appbundle --release --dart-define=API_BASE_URL=https://api.your-domain.com/api/v1
    ```
+4. **Troubleshooting Android NDK `[CXX1101]`**:
+   If Gradle fails with `[CXX1101] NDK at .../Sdk/ndk/28.2.13676358 did not have a source.properties file` (caused by an interrupted NDK download):
+   - Delete the incomplete folder `.../Android/Sdk/ndk/28.2.13676358`.
+   - Install **NDK (Side by side) `28.2.13676358`** via Android Studio **SDK Manager → SDK Tools** (or `sdkmanager "ndk;28.2.13676358"`), then re-run `flutter build apk --release`.
 
 ## 6. iOS Release Configuration (Requires macOS + Xcode)
 iOS `.ipa` compilation cannot be executed on Windows and requires a macOS host with Xcode 15+, CocoaPods, and an Apple Developer Team provisioning profile:

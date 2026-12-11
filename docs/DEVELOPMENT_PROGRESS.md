@@ -12,7 +12,7 @@
 - [x] REST API v1 endpoints for Student, Faculty, and Admin roles with resource-level RBAC and privilege-escalation prevention.
 - [x] Alembic initial migration (`c55770e48d7b_initial_kprit_schema.py`) generated & verified.
 - [x] Pytest suite: **21/21 tests passing** (`test_auth_security.py`, `test_events_announcements.py`, `test_rbac_admin_faculty.py`, `test_calendar_clubs_submissions_notifications.py`, `test_security_units.py`, `test_end_to_end_flows.py`).
-- [x] Live Uvicorn server smoke test (`GET /health`, `GET /api/v1/auth/integrations-status`) verified `200 OK`.
+- [x] Live Uvicorn server smoke test & Flutter Web CORS/API end-to-end check verified `200 OK`.
 
 ## Phase 2: Flutter Cross-Platform Frontend (Android, iOS, Web)
 - [x] Design system theme (`#0F2647` Navy, `#1D4ED8` Royal Blue, `#B84D00`/`#F97316` Orange, `#F7F9FB` background, Poppins / Inter / Spline Sans Mono).
@@ -24,8 +24,9 @@
 - [x] Generated Android, iOS, and Web runners (`in.ac.kprit.kprit_campus_connect`).
 - [x] `flutter analyze --no-fatal-infos`: **0 errors, 0 warnings**.
 - [x] `flutter test`: **6/6 tests passed**.
-- [x] `flutter build web --release`: **Succeeded** (`frontend/build/web`).
-- [ ] `flutter build apk --release`: In progress (waiting on Android NDK 28.2.13676358 download).
+- [x] `flutter build web --release`: **Succeeded** (`frontend/build/web`) and verified over HTTP (`200 OK`).
+- [ ] `flutter build apk --release`: Blocked locally by incomplete Android NDK `28.2.13676358` download (`[CXX1101] source.properties` missing in `Sdk/ndk/28.2.13676358`); documented exact fix in `docs/DEPLOYMENT.md`.
+- [ ] iOS `.ipa` release build: Configured (`frontend/ios/`), requires macOS + Xcode + Apple Developer signing.
 
 ## Phase 3: Documentation, GitHub Release & Deployment Config
 - [x] Production Docker Compose + PostgreSQL + Dockerfile + `render.yaml` + `Procfile`.

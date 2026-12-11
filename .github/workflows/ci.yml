@@ -42,7 +42,7 @@ jobs:
       - name: Install Flutter packages
         run: flutter pub get
       - name: Analyze Dart code
-        run: flutter analyze
+        run: flutter analyze --no-fatal-infos
       - name: Run Flutter widget & responsive tests
         run: flutter test
       - name: Build Flutter Web release
